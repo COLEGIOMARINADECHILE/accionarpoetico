@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Marcadores de recuerdo | Accionar poético</title>
-<link rel="stylesheet" href="impresion.css?ed=1"></head>
+<link rel="stylesheet" href="impresion.css?ed=3"></head>
 <body>
 <div class="barra">
   <div><h1>Marcadores de recuerdo · 4 por hoja carta</h1>
-  <p>Hoja 1 = frente, hoja 2 = reverso. Imprime en <b>Carta</b>, escala <b>100 %</b>, márgenes <b>Ninguno</b>, <b>Gráficos de fondo</b> activado y a <b>doble cara (borde largo)</b>; o imprime la hoja 1, da vuelta la opalina y luego la hoja 2. Cada marcador mide 4,8 × 20 cm. El círculo punteado indica dónde perforar para una cinta.</p></div>
-  <nav><a href="index.html">Escenario</a><a href="invitacion.html">Invitaciones</a><button onclick="print()">Imprimir</button></nav>
+  <p><b>Descarga el PDF</b>: página 1 = frente, página 2 = reverso, ya alineados en tamaño Carta. Imprime en <b>Tamaño real / 100 %</b> y a <b>doble cara, girar por el borde largo</b>. Si tu impresora no imprime a doble cara: imprime la página 1, vuelve a poner la misma hoja dando vuelta por el lado largo y luego imprime la página 2. Cada marcador mide 4,8 × 20 cm; el círculo punteado indica dónde perforar para una cinta.</p></div>
+  <nav><a href="index.html">Escenario</a><a href="invitacion.html">Invitaciones</a><a class="pdf" href="marcadores-carta-doble-cara.pdf" download>Descargar PDF</a></nav>
 </div>
 
 <main class="hoja" id="frente"></main>
@@ -22,7 +22,7 @@
 
 <script>
 const INS=`<img class="insig" src="insignia.png" onerror="this.onerror=null;this.src='insignia.svg'" alt="">`;
-const PIE=`<div class="pie"><b>Lanzamiento · 10 de diciembre de 2026</b>Colegio Marina de Chile · Concepción<br>5° A · 7° B</div>`;
+const PIE=`<div class="pie"><b>Lanzamiento<br>10 de diciembre de 2026</b>Colegio Marina de Chile · Concepción<br>5° A · 7° B</div>`;
 const FRENTES=[
   ['4% 62%','Me gusta cuando las flores se mueven\ny pasan las nubes.\nEntonces yo bailo y canto.','Eliannis Rivas Martínez'],
   ['59% 45%','La naturaleza me enseñó\na admirar la cordillera\ny ser una flor\nque nunca se rindió.','Camila Jerez Caamaño'],
@@ -33,19 +33,19 @@ const frente=document.getElementById('frente'),reverso=document.getElementById('
 frente.append(c.content.cloneNode(true));reverso.append(c.content.cloneNode(true));
 FRENTES.forEach(([pos,poema,autor])=>{
   frente.insertAdjacentHTML('beforeend',`<article class="marc">
-    <div class="vista"><img src="paisaje.png" alt="" style="object-position:${pos}"><span class="agujero"></span></div>
+    <div class="vista"><img src="paisaje-impresion.jpg" alt="" style="object-position:${pos}"><span class="agujero"></span></div>
     ${INS}<h2>Accionar <em>poético</em></h2><p class="ant">Antología de poesía escolar</p>
     <p class="poema">${poema}</p><p class="autor">${autor}</p>${PIE}</article>`);
 });
 // Reverso: el orden se invierte para que calce al imprimir a doble cara
 [...FRENTES].reverse().forEach(([pos])=>{
   reverso.insertAdjacentHTML('beforeend',`<article class="marc rev">
-    <div class="cabeza" style="--p:${pos}"><img src="paisaje.png" alt=""><span class="agujero"></span></div>
+    <div class="cabeza" style="--p:${pos}"><img src="paisaje-impresion.jpg" alt=""><span class="agujero"></span></div>
     <p class="rec">Recuerdo del lanzamiento</p>
     <p class="poema">Para el amor\nno hay edad\nel amor solo es uno\ncon acciones\ntambién se puede decir\namor.</p>
     <p class="autor">Alexander Renalqueo Campos</p>
     <p class="peq">Este libro pertenece a</p><div class="linea"></div><div class="linea"></div>
-    <div class="base"><img src="paisaje.png" alt=""></div></article>`);
+    <div class="base"><img src="paisaje-impresion.jpg" alt=""></div></article>`);
 });
 </script>
 </body></html>

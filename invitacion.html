@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Invitaciones para imprimir | Accionar poético</title>
-<link rel="stylesheet" href="impresion.css?ed=1"></head>
+<link rel="stylesheet" href="impresion.css?ed=3"></head>
 <body>
 <div class="barra">
   <div><h1>Invitaciones · 3 por hoja carta</h1>
-  <p>Imprime en <b>tamaño Carta</b>, escala <b>100 % (tamaño real)</b>, márgenes <b>Ninguno</b> y con <b>Gráficos de fondo</b> activado. Opalina de 180–220 g. Corta por las marcas de las esquinas: cada invitación mide 20 × 8,5 cm.</p></div>
-  <nav><a href="index.html">Escenario</a><a href="marcador.html">Marcadores</a><button onclick="print()">Imprimir</button></nav>
+  <p><b>Descarga el PDF</b>: ya viene en tamaño Carta con las 3 invitaciones en su lugar. Al imprimir solo elige <b>Tamaño real / 100 %</b> (no "Ajustar"). Opalina de 180–220 g. Corta por las marcas de las esquinas: cada invitación mide 20 × 8,5 cm.</p></div>
+  <nav><a href="index.html">Escenario</a><a href="marcador.html">Marcadores</a><a class="pdf" href="invitaciones-carta.pdf" download>Descargar PDF</a></nav>
 </div>
 
 <main class="hoja" id="hoja">
@@ -16,7 +16,7 @@
   </svg>
   <template id="tarjeta">
     <article class="inv">
-      <figure><img class="paisaje" src="paisaje.png" alt=""><div class="libro" role="img" aria-label="Portada del libro"></div></figure>
+      <figure><img class="paisaje" src="paisaje-impresion.jpg" alt=""><blockquote class="cita"><p></p><cite></cite></blockquote><div class="libro" role="img" aria-label="Portada del libro"></div></figure>
       <div class="texto">
         <div class="sello"><img src="insignia.png" onerror="this.onerror=null;this.src='insignia.svg'" alt=""><span>Colegio Marina de Chile<small>Concepción · 70 años</small></span></div>
         <p class="presenta">Tenemos el agrado de invitarle al lanzamiento de</p>
@@ -31,5 +31,14 @@
     </article>
   </template>
 </main>
-<script>const t=document.getElementById('tarjeta');for(let i=0;i<3;i++)document.getElementById('hoja').append(t.content.cloneNode(true));</script>
+<script>
+// Una frase de estudiante distinta en cada invitación de la hoja
+const FRASES=[
+  ['Caminar mirando el cielo\nme da felicidad.','Lucas Carrizo Silva'],
+  ['Mar de lo profundo\neres mi agua y marea.','Oscar Silva Salazar'],
+  ['Siempre te veo brillar\nde noche y de día.','Emily Ainol Sandoval']
+];
+const t=document.getElementById('tarjeta'),hoja=document.getElementById('hoja');
+FRASES.forEach(([f,a])=>{const c=t.content.cloneNode(true);c.querySelector('.cita p').textContent='«'+f+'»';c.querySelector('.cita cite').textContent=a;hoja.append(c)});
+</script>
 </body></html>

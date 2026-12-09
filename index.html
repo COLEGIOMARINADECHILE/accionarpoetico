@@ -2,7 +2,7 @@
 <html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Accionar poético | Colegio Marina de Chile</title>
 <link rel="preload" href="paisaje.png" as="image">
-<link rel="stylesheet" href="estilo.css?ed=4"></head>
+<link rel="stylesheet" href="estilo.css?ed=5"></head>
 <body class="escenario f-portada">
 
 <!-- Ilustración animada: una sola lámina con capas que se mueven -->
@@ -108,7 +108,9 @@ const POEMAS=[
   ['libro','El amor','Para el amor\nno hay edad\nel amor solo es uno\ncon acciones\ntambién se puede decir\namor.','Alexander Renalqueo Campos']
 ];
 const CADA=3;            // la portada vuelve cada 3 poemas
-const T_PORTADA=16000;   // milisegundos que dura la portada
+const T_PORTADA=22000;   // milisegundos que dura la portada (22 s)
+// Tiempo de cada poema: base + tiempo por palabra, entre un mínimo y un máximo
+const T_BASE=14000, T_PALABRA=900, T_MIN=22000, T_MAX=40000;
 
 // Secuencia: portada, 3 poemas, portada, 3 poemas...
 const escenas=[];POEMAS.forEach((p,i)=>{if(i%CADA===0)escenas.push(null);escenas.push(p)});
@@ -154,7 +156,7 @@ function mostrar(n){
   setTimeout(()=>{
     let dur=T_PORTADA;
     if(esc){$('titulo').textContent=esc[1];const nw=escribir($('verso'),esc[2],500);$('autor').textContent=esc[3];
-      $('verso').classList.toggle('largo',esc[2].split('\n').length>4);dur=Math.min(22000,Math.max(12500,7000+nw*420));}
+      $('verso').classList.toggle('largo',esc[2].split('\n').length>4);dur=Math.min(T_MAX,Math.max(T_MIN,T_BASE+nw*T_PALABRA));}
     else letras();
     body.classList.toggle('poema',!!esc);body.classList.remove('saliendo');
     const p=$('palabras');p.classList.remove('entra');void p.offsetWidth;p.classList.add('entra');
