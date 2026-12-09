@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Accionar poético | Colegio Marina de Chile</title>
+<script>
+// En celulares se muestra la vista de proyección (horizontal, como en la pantalla grande)
+const enMarco=new URLSearchParams(location.search).has('marco');
+if(!enMarco&&Math.min(screen.width,screen.height)<600)location.replace('vista.html');
+</script>
 <link rel="preload" href="paisaje.png" as="image">
 <link rel="stylesheet" href="estilo.css?ed=6"></head>
 <body class="escenario f-portada">
@@ -33,7 +38,7 @@
 <main class="escena">
   <header>
     <div class="marca"><img src="insignia.png" onerror="this.onerror=null;this.src='insignia.svg'" alt="Insignia del Colegio Marina de Chile"><span>Colegio Marina de Chile<small>Concepción · 70 años</small></span></div>
-    <nav class="ui" aria-label="Acciones"><a href="invitacion.html">Invitaciones</a><a href="marcador.html">Marcadores</a><button id="proyectar">Proyectar</button></nav>
+    <nav class="ui" aria-label="Acciones"><a href="invitacion.html" target="_top">Invitaciones</a><a href="marcador.html" target="_top">Marcadores</a><button id="proyectar">Proyectar</button></nav>
   </header>
 
   <section class="cartel">
@@ -176,10 +181,10 @@ function pausar(){
   $('pausa').textContent=pausado?'Reanudar':'Pausar';body.classList.toggle('pausado',pausado);
 }
 $('pausa').onclick=pausar;$('next').onclick=()=>mostrar(actual+1);$('prev').onclick=()=>mostrar(actual-1);
-$('proyectar').onclick=async()=>{try{await document.documentElement.requestFullscreen()}catch{body.classList.add('proyeccion')}};
+$('proyectar').onclick=async()=>{if(enMarco){parent.postMessage('proyectar','*');return}try{await document.documentElement.requestFullscreen()}catch{body.classList.add('proyeccion')}};
 document.addEventListener('fullscreenchange',()=>body.classList.toggle('proyeccion',!!document.fullscreenElement));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')body.classList.remove('proyeccion');if(e.key==='ArrowRight')mostrar(actual+1);if(e.key==='ArrowLeft')mostrar(actual-1);if(e.code==='Space'&&!e.target.closest('button,a')){e.preventDefault();pausar()}});
-let quieto;addEventListener('pointermove',()=>{body.classList.remove('quieto');clearTimeout(quieto);quieto=setTimeout(()=>body.classList.add('quieto'),3500)});
+let quieto;const despertar=()=>{body.classList.remove('quieto');clearTimeout(quieto);quieto=setTimeout(()=>body.classList.add('quieto'),3500)};addEventListener('pointermove',despertar);addEventListener('pointerdown',despertar);despertar();
 
 /* ---------- partículas con la paleta de la ilustración ---------- */
 const cv=$('particulas'),cx=cv.getContext('2d');let dpr=1;

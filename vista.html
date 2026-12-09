@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071a26">
+<title>Accionar poético | Vista de proyección</title>
+<style>
+@font-face{font-family:Literaria;src:url(literaria.ttf) format("truetype");font-weight:300 700}
+@font-face{font-family:Firma;src:url(firma.ttf) format("truetype")}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#071a26;color:#fcf7e8;font:1rem/1.4 "Segoe UI",Arial,sans-serif;overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;padding:1rem}
+.cabeza{text-align:center}
+.cabeza h1{margin:0;font:500 2.1rem/1 Literaria,Georgia,serif}
+.cabeza h1 em{font:normal 1.25em Firma,cursive;color:#f7da99}
+.cabeza p{margin:.35rem 0 0;font-size:.85rem;opacity:.75}
+.marco{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:6px;box-shadow:0 0 0 1px #f7da9944,0 14px 40px #0009;background:#000}
+.marco iframe{position:absolute;left:0;top:0;width:1600px;height:900px;border:0;transform-origin:0 0}
+.botones{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.botones a,.botones button{font:inherit;color:#fcf7e8;border:1px solid #fcf7e888;border-radius:4px;background:#122c39;padding:.6rem 1rem;text-decoration:none;cursor:pointer}
+.botones .prin{background:#914b36;border-color:#914b36;font-weight:600}
+.consejo{font-size:.8rem;opacity:.65;text-align:center;margin:0;max-width:22rem}
+/* Proyección: solo el escenario, ocupando toda la pantalla */
+.proyectando .cabeza,.proyectando .botones,.proyectando .consejo{display:none}
+.proyectando .app{padding:0}
+.proyectando .marco{border-radius:0;box-shadow:none;width:100%;height:100%;aspect-ratio:auto;background:#000}
+.cerrar{display:none;position:fixed;top:.6rem;right:.6rem;z-index:5;font:inherit;color:#fcf7e8;background:#000a;border:1px solid #fcf7e866;border-radius:4px;padding:.4rem .7rem}
+.proyectando .cerrar{display:block}
+@media (orientation:landscape) and (max-height:500px){.cabeza,.consejo{display:none}.app{gap:.6rem;padding:.5rem}.marco{width:auto;height:calc(100% - 3.4rem)}}
+</style></head>
+<body>
+<div class="app">
+  <div class="cabeza"><h1>Accionar <em>poético</em></h1><p>Así se verá en la pantalla del lanzamiento</p></div>
+  <div class="marco" id="marco"><iframe id="escenario" src="index.html?marco=1" title="Escenario de proyección" allow="fullscreen"></iframe></div>
+  <div class="botones">
+    <button class="prin" id="proyectar">⛶ Pantalla completa</button>
+    <a href="invitacion.html">Invitaciones</a><a href="marcador.html">Marcadores</a>
+  </div>
+  <p class="consejo">Toca el escenario para ver los controles (‹ pausa ›). Gira el teléfono para verlo más grande.</p>
+</div>
+<button class="cerrar" id="cerrar">✕ Salir</button>
+<script>
+const marco=document.getElementById('marco'),ifr=document.getElementById('escenario');
+// Escala el escenario de 1600×900 para que quepa completo (con franjas si hace falta)
+function ajustar(){
+  const w=marco.clientWidth,h=marco.clientHeight;
+  // En pantalla completa el escenario toma la forma de la pantalla (sin franjas negras)
+  const lleno=document.body.classList.contains('proyectando')&&w>h;
+  const W=lleno?Math.round(900*w/h):1600, H=900, s=Math.min(w/W,h/H);
+  ifr.style.width=W+'px';ifr.style.height=H+'px';
+  ifr.style.transform=`translate(${(w-W*s)/2}px,${(h-H*s)/2}px) scale(${s})`;
+}
+new ResizeObserver(ajustar).observe(marco);addEventListener('resize',ajustar);ajustar();
+
+async function proyectar(){
+  document.body.classList.add('proyectando');
+  try{await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch{}
+  try{await screen.orientation.lock('landscape')}catch{}
+  ajustar();
+}
+async function salir(){
+  document.body.classList.remove('proyectando');
+  try{screen.orientation.unlock()}catch{}
+  if(document.fullscreenElement)try{await document.exitFullscreen()}catch{}
+  ajustar();
+}
+document.getElementById('proyectar').onclick=proyectar;
+document.getElementById('cerrar').onclick=salir;
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)salir()});
+// El botón "Proyectar" de dentro del escenario también activa la pantalla completa
+addEventListener('message',e=>{if(e.data==='proyectar')proyectar()});
+</script>
+</body></html>
