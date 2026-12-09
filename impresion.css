@@ -11,7 +11,7 @@ body{margin:0;background:#163342;font:1rem/1.4 var(--sans);color:var(--tinta)}
 .barra button{background:#914b36;border-color:#914b36}
 .hoja{position:relative;width:215.9mm;height:279.4mm;margin:0 auto 1.5rem;background:#fff;box-shadow:0 15px 50px #0008;overflow:hidden}
 .cortes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-@media(max-width:860px){.hoja,.barra{zoom:.45}}
+@media screen and (max-width:860px){.hoja,.barra{zoom:.45}}
 @media print{
   @page{size:letter;margin:0}
   body{background:#fff}
@@ -76,9 +76,9 @@ body{margin:0;background:#163342;font:1rem/1.4 var(--sans);color:var(--tinta)}
 .marc.rev .rec{font-size:12.5pt;margin-top:3mm}.marc.rev .autor{font-size:10pt}
 /* frase de estudiante sobre la ilustración de la invitación */
 
-.inv .cita{position:absolute;z-index:2;left:5mm;top:5mm;max-width:58mm;margin:0;padding:2.6mm 3.4mm 2.4mm;color:#fcf7e8;background:#10283a;border:.35mm solid #c99a4e;outline:.25mm solid #10283a;outline-offset:.6mm;box-shadow:.6mm .8mm 2mm #0006}
-.inv .cita p{margin:0;white-space:pre-line;font:italic 500 11.5pt/1.2 var(--serif)}
-.inv .cita cite{display:block;margin-top:1.6mm;font:normal 13pt/1 var(--firma);color:#f7da99}
+.inv .cita{margin:0;padding:0 4mm;color:var(--tinta);text-align:center}
+.inv .cita p{margin:0;white-space:pre-line;font:italic 500 10pt/1.15 var(--serif);color:#2c4650}
+.inv .cita cite{display:inline-block;margin-top:.5mm;font:normal 11.5pt/1 var(--firma);color:var(--cobre)}
 .inv .cita cite:before{content:"— ";font-family:var(--serif);font-size:.8em}
-.inv .libro{left:auto;right:12mm;width:24mm;bottom:7mm;transform:rotate(5deg);z-index:3}
+.inv .libro{left:auto;right:13mm;width:27mm;bottom:9mm;transform:rotate(5deg);z-index:3}
 .barra a.pdf{background:#914b36;border-color:#914b36;font-weight:600}
