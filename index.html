@@ -107,9 +107,22 @@ const POEMAS=[
   ['fiesta','El fútbol','El futbol es pasión\nla gente grita en la cancha\ny todo es un carnaval.','Juan Henríquez González'],
   ['sol','Sobre la tierra','Los árboles crecen verdes\ny las flores de muchos colores.\nEl sol les da su calor\ny cada día crecen mejor.','Alfredo Muñoz Venegas'],
   ['flores','Las rosas','Las rosas son rojas\nlos vientos muy suaves\ny como no soy poeta\nno hay quien lo lea.','Victoria Peña Acosta'],
-  ['mar','Mar de lo profundo','Mar de lo profundo\neres mi agua y marea.','Oscar Silva Salazar'],
+  ['mar','El mar profundo','Mar de lo profundo\neres mi agua y marea.\nProfunda como el abismo.\nEres timón sin rumbo','Oscar Silva Salazar'],
   ['valle','El valle','Caminar mirando el cielo\nme da felicidad.','Lucas Carrizo Silva'],
   ['noche','Te veo brillar','Siempre te veo brillar\nde noche y de día.','Emily Ainol Sandoval'],
+  // --- Poemas agregados ---
+  ['olas','En el puerto una isla','En el puerto de una isla\nhay un arrecife\ndonde nadan peces de colores\ny yo con mi traje los voy a buscar.','Diego Avello Ramos'],
+  ['sol','Para mi mamá','Tú me diste luz y calor\nyo te devolveré esa pasión\ncon mi cariño y los abrazos\nque te daré.','Nelson González Flores'],
+  ['otono','Barro y arcilla','Arena y polvo\ntierra ancestral de mis raíces\ntierra fértil lluvia sagrada.\nTierra seca tierra mojada.','Oscar Silva Salazar'],
+  ['lluvia','Pequeños poemas','El cielo se nubla\nllega la lluvia\ny el sonido de las gotas en el techo\nme relaja.','Mateo Kurt Kurt'],
+  ['flores','Naturaleza','El campo alegra mis mañanas\ntodo se alegra viendo a mi abuela\ntrabajar en su jardín floral.\nElla abre surcos con sus manos\nen esa tierra sagrada.','Sebastián Uribe Jiménez'],
+  ['noche','Besos','Unos besos se dan con la mirada\notros con la memoria\ntambién hay besos silenciosos\ny algunos enigmáticos.','Diego Avello Ramos'],
+  ['valle','Todo crece','Todo crece en la tierra\nporque el sol sale en el valle\ny en la ciudad.\nLos árboles entierran las raíces al fondo\npor eso el viento no los derriba.','Aylén Cayupil Cerda'],
+  ['bosque','Tierra','Tierra húmeda\ntierra fresca\ndesde tu fondo\ncrecen grandes árboles\ny flores.','Eduarliths García Salazar'],
+  ['sol','El amor es como el viento','El amor es como el viento\nva y viene.\nEs como el sol\nque brillante y feliz\nresplandece en tu corazón.','Sebastián Uribe Jiménez'],
+  ['lluvia','Lluvia que no para','El viento feroz me hizo sentir\nuna sensación como de terror.\nSentí escalofrío\nal escuchar el viento furioso\ny la lluvia al caer me produjo miedo,\npero también tranquilidad.','Eduarliths García Salazar'],
+  ['mar','Mis pies','Cuando camino en la playa\nmis pies se enredan\ncon los pedazos de arena.','Nelson González Flores'],
+  ['noche','Querida mascotita','No sabes cuánto te extraño\na veces pienso con culpa\nque no supe cuidarte.\nEn un rato más te veré\nentonces te voy a abrazar\ny decirte cuánto te quiero.','Aylén Cayupil Cerda'],
   ['libro','El amor','Para el amor\nno hay edad\nel amor solo es uno\ncon acciones\ntambién se puede decir\namor.','Alexander Renalqueo Campos']
 ];
 const CADA=3;            // la portada vuelve cada 3 poemas
@@ -240,5 +253,7 @@ const particulas=(()=>{
 })();
 
 if(reducido)body.classList.add('reducido');
+// ?limpio : imagen fija sin botones (para imprimir la portada)
+if(new URLSearchParams(location.search).has('limpio'))body.classList.add('reducido','limpio');
 mostrar(0);
 </script></body></html>

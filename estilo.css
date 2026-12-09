@@ -128,3 +128,4 @@ body:not(.poema):not(.saliendo) .cubierta{animation:llega 3s .8s cubic-bezier(.2
   .velo{background:linear-gradient(0deg,#071e30f2 0%,#0d283acc 45%,#14303d40 75%,#14303d10)}
 }
 .reducido *,.reducido *:before{animation:none!important;transition:none!important}
+.limpio .ui,.limpio .progreso,.limpio .mandos{display:none!important}
