@@ -1,0 +1,8 @@
+<!doctype html><html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Accionar poético — Lanzamiento del libro</title><link rel="stylesheet" href="estilo.css"><div class="marco"><header><div class="marca"><img src="colegio.png" alt="Insignia del colegio"><div><strong>Colegio Marina de Chile</strong><small>Concepción</small></div></div><nav><a class="boton" href="invitacion.html">Invitación</a><button id="proyectar">Proyectar</button></nav></header><main><section><p class="tipo">Lanzamiento del libro</p><h1>Accionar<br>poético</h1><p class="sub">Antología de poesía escolar</p><p class="cursos">Estudiantes de 5° A y 7° B</p></section><div class="arte"><div class="libro" role="img" aria-label="Portada original de Accionar poético con su caligrama"></div></div></main><footer><span class="fecha">Jueves 10 de diciembre de 2026</span><span>17:00 h &nbsp; / &nbsp; Gimnasio del colegio</span></footer></div><script>
+const page=document.documentElement;
+function leave(){page.classList.remove('escena');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
+document.querySelector('#proyectar').onclick=async()=>{page.classList.add('escena');try{await page.requestFullscreen()}catch{}};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)leave()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')leave()});
+document.addEventListener('dblclick',leave);
+</script></html>
