@@ -1,26 +1,237 @@
 <!doctype html>
-<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Accionar poético | Colegio Marina de Chile</title><link rel="stylesheet" href="estilo.css?ed=3"></head>
-<body class="escenario"><div class="paisajes" aria-hidden="true"><div class="paisaje portada activo"></div><div class="paisaje mar"></div><div class="paisaje valle"></div><div class="paisaje sol"></div></div>
-<main class="escena"><header><div class="marca"><img src="colegio.png" alt=""><span>Colegio Marina de Chile<small>Concepción</small></span></div><nav aria-label="Acciones"><a href="invitacion.html">Invitación</a><button id="proyectar">Proyectar</button></nav></header>
-<section class="cartel"><div class="palabras"><p class="tema" id="tema">Lanzamiento del libro</p><h1>Accionar <em>poético</em></h1><p class="sub">Antología de poesía escolar</p><div class="lectura"><p id="verso">Las voces de 5° A y 7° B llegan a la comunidad.</p><p id="fuente"></p></div></div><div class="cubierta" role="img" aria-label="Portada original de Accionar poético"></div></section>
-<footer><div>Jueves 10 de diciembre de 2026 <span>17:00 h · Gimnasio del colegio</span></div><div class="controles" aria-label="Control de escenas"><button id="prev" aria-label="Escena anterior">‹</button><button id="pausa">Pausar</button><button id="next" aria-label="Escena siguiente">›</button></div></footer></main>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accionar poético | Colegio Marina de Chile</title>
+<link rel="preload" href="paisaje.png" as="image">
+<link rel="stylesheet" href="estilo.css?ed=4"></head>
+<body class="escenario f-portada">
+
+<!-- Ilustración animada: una sola lámina con capas que se mueven -->
+<div class="fondo" aria-hidden="true">
+  <div class="lamina" id="lamina"><div class="deriva" id="deriva">
+    <img class="base" src="paisaje.png" alt="">
+    <div class="capa arboles"><i></i></div>
+    <div class="capa copihues"><i></i></div>
+    <div class="capa nubes-a"><i></i></div>
+    <div class="capa nubes-b"><i></i></div>
+    <div class="capa olas"><i></i></div>
+    <div class="capa olas-b"><i></i></div>
+    <div class="capa aves-fijas"><i></i></div>
+    <div class="sol-brillo"></div>
+  </div></div>
+  <div class="luna"></div>
+  <div class="aves">
+    <svg class="gaviota g1" viewBox="-32 -14 64 30"><g><path d="M-28,4 C-20,-10 -10,-12 -2,0 C0,2 0,2 2,0 C10,-12 20,-10 28,4 C20,-4 10,-4 2,4 C0,6 0,6 -2,4 C-10,-4 -20,-4 -28,4Z"><animate attributeName="d" dur=".9s" repeatCount="indefinite" values="M-28,4 C-20,-10 -10,-12 -2,0 C0,2 0,2 2,0 C10,-12 20,-10 28,4 C20,-4 10,-4 2,4 C0,6 0,6 -2,4 C-10,-4 -20,-4 -28,4Z;M-28,12 C-20,3 -10,-2 -2,1 C0,3 0,3 2,1 C10,-2 20,3 28,12 C20,6 10,3 2,5 C0,7 0,7 -2,5 C-10,3 -20,6 -28,12Z;M-28,4 C-20,-10 -10,-12 -2,0 C0,2 0,2 2,0 C10,-12 20,-10 28,4 C20,-4 10,-4 2,4 C0,6 0,6 -2,4 C-10,-4 -20,-4 -28,4Z"/></path><ellipse cx="0" cy="3" rx="3.2" ry="5"/></g></svg>
+    <svg class="gaviota g2" viewBox="-32 -14 64 30"><g><path d="M-28,4 C-20,-10 -10,-12 -2,0 C0,2 0,2 2,0 C10,-12 20,-10 28,4 C20,-4 10,-4 2,4 C0,6 0,6 -2,4 C-10,-4 -20,-4 -28,4Z"><animate attributeName="d" dur="1.1s" repeatCount="indefinite" values="M-28,4 C-20,-10 -10,-12 -2,0 C0,2 0,2 2,0 C10,-12 20,-10 28,4 C20,-4 10,-4 2,4 C0,6 0,6 -2,4 C-10,-4 -20,-4 -28,4Z;M-28,12 C-20,3 -10,-2 -2,1 C0,3 0,3 2,1 C10,-2 20,3 28,12 C20,6 10,3 2,5 C0,7 0,7 -2,5 C-10,3 -20,6 -28,12Z;M-28,4 C-20,-10 -10,-12 -2,0 C0,2 0,2 2,0 C10,-12 20,-10 28,4 C20,-4 10,-4 2,4 C0,6 0,6 -2,4 C-10,-4 -20,-4 -28,4Z"/></path><ellipse cx="0" cy="3" rx="3.2" ry="5"/></g></svg>
+    <svg class="gaviota g3" viewBox="-32 -14 64 30"><g><path d="M-28,4 C-20,-10 -10,-12 -2,0 C0,2 0,2 2,0 C10,-12 20,-10 28,4 C20,-4 10,-4 2,4 C0,6 0,6 -2,4 C-10,-4 -20,-4 -28,4Z"><animate attributeName="d" dur=".75s" repeatCount="indefinite" values="M-28,4 C-20,-10 -10,-12 -2,0 C0,2 0,2 2,0 C10,-12 20,-10 28,4 C20,-4 10,-4 2,4 C0,6 0,6 -2,4 C-10,-4 -20,-4 -28,4Z;M-28,12 C-20,3 -10,-2 -2,1 C0,3 0,3 2,1 C10,-2 20,3 28,12 C20,6 10,3 2,5 C0,7 0,7 -2,5 C-10,3 -20,6 -28,12Z;M-28,4 C-20,-10 -10,-12 -2,0 C0,2 0,2 2,0 C10,-12 20,-10 28,4 C20,-4 10,-4 2,4 C0,6 0,6 -2,4 C-10,-4 -20,-4 -28,4Z"/></path><ellipse cx="0" cy="3" rx="3.2" ry="5"/></g></svg>
+  </div>
+  <div class="tinte" id="tinte"></div>
+  <canvas id="particulas"></canvas>
+  <div class="velo"></div><div class="velo velo-der"></div>
+  <div class="barrido" id="barrido"></div>
+</div>
+
+<main class="escena">
+  <header>
+    <div class="marca"><img src="insignia.png" onerror="this.onerror=null;this.src='insignia.svg'" alt="Insignia del Colegio Marina de Chile"><span>Colegio Marina de Chile<small>Concepción · 70 años</small></span></div>
+    <nav class="ui" aria-label="Acciones"><a href="invitacion.html">Invitaciones</a><a href="marcador.html">Marcadores</a><button id="proyectar">Proyectar</button></nav>
+  </header>
+
+  <section class="cartel">
+    <div class="palabras" id="palabras">
+      <div class="bloque-portada">
+        <p class="tema">Lanzamiento del libro</p>
+        <h1 id="titular"><span class="acc">Accionar</span> <em>poético</em></h1>
+        <p class="sub">Antología de poesía escolar</p>
+        <div class="lectura"><p class="voces">Las voces de 5° A y 7° B llegan a la comunidad.</p></div>
+      </div>
+      <div class="bloque-poema">
+        <p class="tema"><span>Accionar poético</span></p>
+        <h2 id="titulo"></h2>
+        <div id="verso" class="verso"></div>
+        <p id="autor" class="autor"></p>
+      </div>
+    </div>
+    <div class="cubierta" role="img" aria-label="Portada del libro Accionar poético"><span class="brillo"></span></div>
+  </section>
+</main>
+
+<div class="mandos ui" aria-label="Control de escenas">
+  <button id="prev" aria-label="Escena anterior">‹</button><button id="pausa">Pausar</button><button id="next" aria-label="Escena siguiente">›</button>
+</div>
+<div class="progreso" aria-hidden="true"><i id="barra"></i></div>
+
 <script>
-const escenas=[
-  ['Lanzamiento del libro','Las voces de 5° A y 7° B llegan a la comunidad.',''],
-  ['El mar profundo','«Mar de lo profundo\neres mi agua y marea.»','Oscar Silva Salazar'],
-  ['El valle','«Caminar mirando el cielo\nme da felicidad.»','Lucas Carrizo Silva'],
-  ['Te veo brillar','«Siempre te veo brillar\nde noche y de día»','Emily Ainol Sandoval']
+/* ============================================================
+   FONDOS disponibles (encuadres animados de la ilustración):
+   mar · olas · montana · sol · valle · flores · bosque · cielo
+   libro · noche · lluvia · otono · fiesta
+   x, y = punto de la ilustración que se enfoca (0 a 1); z = acercamiento
+   t = tinte de color; p = partículas; f = filtro de color
+   ============================================================ */
+const FONDOS={
+  portada:{x:.5,y:.5,z:1.04,t:'#00000000',p:['polvo']},
+  mar:{x:.84,y:.68,z:1.6,t:'#0b4a5555',p:['destellos']},
+  olas:{x:.9,y:.8,z:2.3,t:'#0b4a5544',p:['destellos','espuma']},
+  montana:{x:.44,y:.42,z:1.8,t:'#2b2f5c4d',p:['polvo']},
+  sol:{x:.59,y:.44,z:2.1,t:'#7a3a2233',p:['polvo','rayos']},
+  valle:{x:.45,y:.6,z:1.8,t:'#1f3a284d',p:['polvo']},
+  flores:{lado:'der',x:.1,y:.68,z:2,t:'#5a2a384d',p:['petalos']},
+  bosque:{lado:'der',x:.16,y:.3,z:1.7,t:'#1f3a2855',p:['hojas']},
+  cielo:{x:.8,y:.22,z:1.9,t:'#2a4a6e44',p:['polvo']},
+  libro:{x:.5,y:.84,z:1.7,t:'#4a35244d',p:['polvo']},
+  noche:{x:.62,y:.45,z:1.35,t:'#06143aa6',p:['estrellas','luciernagas'],f:'brightness(.6) saturate(.7) hue-rotate(-10deg)'},
+  lluvia:{x:.68,y:.42,z:1.55,t:'#1f2c3a80',p:['lluvia'],f:'brightness(.78) saturate(.55)'},
+  otono:{x:.3,y:.5,z:1.7,t:'#7a4a1a40',p:['hojas'],f:'sepia(.35) saturate(1.15)'},
+  fiesta:{x:.45,y:.62,z:1.5,t:'#00000000',p:['confeti']}
+};
+
+/* POEMAS: para agregar otro, copia una línea y cambia los datos.
+   [fondo, 'Título', 'Versos (\n = salto de línea)', 'Autor/a'] */
+const POEMAS=[
+  ['mar','El mar','En las aguas profundas\nllena de colores y corales\nuna marea alta lleva barcos lejanos.','Pascal Iligaray Celis'],
+  ['flores','Cuando las flores se mueven','Me gusta cuando las flores se mueven\ny pasan las nubes.\nEntonces yo bailo y canto.','Eliannis Rivas Martínez'],
+  ['montana','Montañas pensantes','La naturaleza me enseñó\na admirar la cordillera y ser una flor\nque nunca se rindió.','Camila Jerez Caamaño'],
+  ['lluvia','La lluvia vino por la tarde','La lluvia vino por la tarde\ntrajo viento\ny el viento trajo hojas.\nLa tormenta era como un grito\ny nos asustó.','Alexander Renalqueo Campos'],
+  ['noche','El agua es hermosa','El agua es hermosa y en las noches\nbrilla como mariposa en una red\ny con la red se pesca\ny el faro da luz.','Moisés Sobarzo Cid'],
+  ['bosque','Los árboles','Siento preocupación por los árboles\nlloran como si los acorralaran\nlos vientos y los ríos.','Matías Sánchez Bórquez'],
+  ['cielo','Un día azul','Cada día cuando me levanto\ny veo el cielo tan azul\nse alegra mi día.','Antonia Bustos Sánchez'],
+  ['olas','La vida del mar y la barca','Más allá hay barcas en la costa\nlas olas golpean en la playa\ny la corriente sigue y sigue.','Isidora Gamboa Solar'],
+  ['otono','El polvo vuela','El polvo vuela las hojas caen\nes la naturaleza.\nLas flores regalan sus bellos colores\ny el pasto su verdor.','Martina Golott Reinoso'],
+  ['valle','La semilla','La semilla brota en un surco\nse convierte en árbol\nsus raíces se aferran a la tierra fértil.','José Rodríguez Hernández'],
+  ['lluvia','Sin miedo','No tengo miedo del viento\nni de la lluvia.\nNo le temo a las tormentas.','María Martínez Pulido'],
+  ['fiesta','El fútbol','El futbol es pasión\nla gente grita en la cancha\ny todo es un carnaval.','Juan Henríquez González'],
+  ['sol','Sobre la tierra','Los árboles crecen verdes\ny las flores de muchos colores.\nEl sol les da su calor\ny cada día crecen mejor.','Alfredo Muñoz Venegas'],
+  ['flores','Las rosas','Las rosas son rojas\nlos vientos muy suaves\ny como no soy poeta\nno hay quien lo lea.','Victoria Peña Acosta'],
+  ['mar','Mar de lo profundo','Mar de lo profundo\neres mi agua y marea.','Oscar Silva Salazar'],
+  ['valle','El valle','Caminar mirando el cielo\nme da felicidad.','Lucas Carrizo Silva'],
+  ['noche','Te veo brillar','Siempre te veo brillar\nde noche y de día.','Emily Ainol Sandoval'],
+  ['libro','El amor','Para el amor\nno hay edad\nel amor solo es uno\ncon acciones\ntambién se puede decir\namor.','Alexander Renalqueo Campos']
 ];
-const fondos=[...document.querySelectorAll('.paisaje')];
-const el=id=>document.getElementById(id);
-let actual=0, timer;
-let pausado=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function reloj(){clearInterval(timer);if(!pausado)timer=setInterval(()=>mostrar(actual+1),18000);el('pausa').textContent=pausado?'Reanudar':'Pausar'}
-function mostrar(n){actual=(n+escenas.length)%escenas.length;fondos.forEach((f,i)=>f.classList.toggle('activo',i===actual));const [tema,verso,fuente]=escenas[actual];el('tema').textContent=tema;el('verso').textContent=verso;el('fuente').textContent=fuente;document.body.classList.toggle('poema',actual!==0);reloj()}
-function pausar(){pausado=!pausado;reloj()}
-el('pausa').onclick=pausar;el('next').onclick=()=>mostrar(actual+1);el('prev').onclick=()=>mostrar(actual-1);
-el('proyectar').onclick=async()=>{try{await document.documentElement.requestFullscreen()}catch{document.body.classList.add('proyeccion')}};
-document.addEventListener('fullscreenchange',()=>document.body.classList.toggle('proyeccion',!!document.fullscreenElement));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('proyeccion');if(e.key==='ArrowRight')mostrar(actual+1);if(e.key==='ArrowLeft')mostrar(actual-1);if(e.code==='Space'&&!e.target.closest('button,a')){e.preventDefault();pausar()}});
-reloj();
+const CADA=3;            // la portada vuelve cada 3 poemas
+const T_PORTADA=16000;   // milisegundos que dura la portada
+
+// Secuencia: portada, 3 poemas, portada, 3 poemas...
+const escenas=[];POEMAS.forEach((p,i)=>{if(i%CADA===0)escenas.push(null);escenas.push(p)});
+
+const $=id=>document.getElementById(id), body=document.body, lam=$('lamina');
+const reducido=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let actual=-1,fondo='portada',timer,restante=0,inicio=0,pausado=false;
+
+/* ---------- cámara sobre la ilustración ---------- */
+function encuadre(){
+  const F=FONDOS[fondo],W=lam.offsetWidth,H=lam.offsetHeight,vw=innerWidth,vh=innerHeight,ancho=vw>vh*1.1;
+  const z=F.z, oX=ancho?vw*(F.lado?-.2:.2):0, oY=ancho?0:-vh*.2;
+  let cx=oX-z*(F.x-.5)*W, cy=oY-z*(F.y-.5)*H;
+  const mx=Math.max(0,(z*W-vw)/2), my=Math.max(0,(z*H-vh)/2);
+  cx=Math.max(-mx,Math.min(mx,cx)); cy=Math.max(-my,Math.min(my,cy));
+  lam.style.transform=`translate(-50%,-50%) translate(${cx}px,${cy}px) scale(${z})`;
+  lam.style.filter=F.f||'none';
+  $('tinte').style.backgroundColor=F.t;
+}
+addEventListener('resize',()=>{encuadre();medir()});
+
+/* ---------- texto que aparece palabra por palabra ---------- */
+function escribir(el,texto,demora=0){
+  el.innerHTML='';let i=0;
+  texto.split('\n').forEach(linea=>{
+    const l=document.createElement('span');l.className='linea';
+    linea.split(' ').forEach((w,k)=>{const s=document.createElement('span');s.className='pal';s.textContent=w;s.style.setProperty('--i',i++);s.style.setProperty('--d',demora+'ms');l.append(s,k<linea.split(' ').length-1?' ':'')});
+    el.append(l);
+  });return i;
+}
+function letras(){const a=document.querySelector('#titular .acc');a.innerHTML=[...'Accionar'].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('')}
+
+/* ---------- cambio de escena ---------- */
+function mostrar(n){
+  const prim=actual<0; actual=(n+escenas.length)%escenas.length;
+  const esc=escenas[actual]; const nuevo=esc?esc[0]:'portada';
+  body.classList.add('saliendo');
+  const b=$('barrido');b.classList.remove('pasa');void b.offsetWidth;if(!prim)b.classList.add('pasa');
+  setTimeout(()=>{
+    fondo=nuevo;encuadre();particulas.modos(FONDOS[fondo].p);
+    body.className=body.className.replace(/\b(f-\S+|der)\b/g,'').trim()+' f-'+fondo;body.classList.toggle('der',!!FONDOS[fondo].lado);
+  },prim?0:350);
+  setTimeout(()=>{
+    let dur=T_PORTADA;
+    if(esc){$('titulo').textContent=esc[1];const nw=escribir($('verso'),esc[2],500);$('autor').textContent=esc[3];
+      $('verso').classList.toggle('largo',esc[2].split('\n').length>4);dur=Math.min(22000,Math.max(12500,7000+nw*420));}
+    else letras();
+    body.classList.toggle('poema',!!esc);body.classList.remove('saliendo');
+    const p=$('palabras');p.classList.remove('entra');void p.offsetWidth;p.classList.add('entra');
+    programar(dur);
+  },prim?0:1100);
+}
+function programar(ms){
+  clearTimeout(timer);restante=ms;inicio=performance.now();
+  const barra=$('barra');barra.style.animation='none';void barra.offsetWidth;barra.style.animation=`avance ${ms}ms linear forwards`;
+  barra.style.animationPlayState=pausado?'paused':'running';
+  if(!pausado)timer=setTimeout(()=>mostrar(actual+1),ms);
+}
+function pausar(){
+  pausado=!pausado;const barra=$('barra');
+  if(pausado){clearTimeout(timer);restante-=performance.now()-inicio;barra.style.animationPlayState='paused'}
+  else{inicio=performance.now();timer=setTimeout(()=>mostrar(actual+1),Math.max(0,restante));barra.style.animationPlayState='running'}
+  $('pausa').textContent=pausado?'Reanudar':'Pausar';body.classList.toggle('pausado',pausado);
+}
+$('pausa').onclick=pausar;$('next').onclick=()=>mostrar(actual+1);$('prev').onclick=()=>mostrar(actual-1);
+$('proyectar').onclick=async()=>{try{await document.documentElement.requestFullscreen()}catch{body.classList.add('proyeccion')}};
+document.addEventListener('fullscreenchange',()=>body.classList.toggle('proyeccion',!!document.fullscreenElement));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')body.classList.remove('proyeccion');if(e.key==='ArrowRight')mostrar(actual+1);if(e.key==='ArrowLeft')mostrar(actual-1);if(e.code==='Space'&&!e.target.closest('button,a')){e.preventDefault();pausar()}});
+let quieto;addEventListener('pointermove',()=>{body.classList.remove('quieto');clearTimeout(quieto);quieto=setTimeout(()=>body.classList.add('quieto'),3500)});
+
+/* ---------- partículas con la paleta de la ilustración ---------- */
+const cv=$('particulas'),cx=cv.getContext('2d');let dpr=1;
+function medir(){dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}medir();
+const R=n=>Math.random()*n, elige=a=>a[Math.floor(R(a.length))];
+const CANT={polvo:70,lluvia:230,hojas:26,petalos:32,destellos:55,espuma:40,estrellas:170,luciernagas:28,confeti:90,rayos:1};
+const particulas=(()=>{
+  let activos=[],lista=[];
+  function nueva(m,inicio){const W=cv.width,H=cv.height,d=dpr;
+    switch(m){
+      case'polvo':return{m,x:R(W),y:inicio?R(H):H+10,r:(.6+R(1.8))*d,vx:(R(2)-1)*6*d,vy:-(5+R(12))*d,tw:R(6.3)};
+      case'lluvia':return{m,x:R(W*1.3),y:-R(H),l:(16+R(26))*d,vx:-170*d,vy:(950+R(550))*d};
+      case'hojas':return{m,x:R(W*1.1)-W*.1,y:inicio?R(H):-20*d,s:(6+R(7))*d,vx:(25+R(45))*d,vy:(35+R(45))*d,rot:R(6.3),vr:(R(2)-1)*2,fa:R(6.3),c:elige(['107,138,74','150,140,60','176,120,58','88,112,70','196,150,70'])};
+      case'petalos':return{m,x:R(W),y:inicio?R(H):-20*d,s:(6+R(6))*d,vx:(10+R(35))*d,vy:(30+R(40))*d,rot:R(6.3),vr:(R(2)-1)*2.4,fa:R(6.3),c:elige(['214,96,78','232,128,104','190,70,64','240,170,140'])};
+      case'destellos':return{m,x:W*(.42+R(.58)),y:H*(.5+R(.48)),r:(2+R(4))*d,v:-R(2),dur:.8+R(1.8)};
+      case'espuma':return{m,x:W*(.35+R(.65)),y:H*(.55+R(.45)),r:(1+R(2.4))*d,vx:-(20+R(30))*d,vy:-(4+R(8))*d,v:0,dur:2+R(3)};
+      case'estrellas':return{m,x:R(W),y:R(H*.6),r:(.5+R(1.5))*d,tw:R(6.3),vel:.8+R(2.5)};
+      case'luciernagas':return{m,x:R(W),y:H*(.45+R(.55)),r:(1.5+R(2))*d,fa:R(6.3),vx:(R(2)-1)*14*d,vy:(R(2)-1)*10*d};
+      case'confeti':return{m,x:R(W),y:inicio?-R(H):-20*d,w:(5+R(5))*d,h:(8+R(7))*d,vx:(R(2)-1)*35*d,vy:(70+R(90))*d,rot:R(6.3),vr:(R(2)-1)*5,c:elige(['247,218,153','145,75,54','56,140,150','214,96,78','252,247,232'])};
+      case'rayos':return{m,t:0};
+    }}
+  function modos(ms){activos=reducido?[]:ms;activos.forEach(m=>{const ya=lista.filter(p=>p.m===m&&!p.muere).length;for(let i=ya;i<Math.min(CANT[m],ya+CANT[m]*.5);i++)lista.push(Object.assign(nueva(m,true),{f:0}))})}
+  let ant=performance.now();
+  function cuadro(t){const dt=Math.min(.05,(t-ant)/1000);ant=t;const W=cv.width,H=cv.height,d=dpr;cx.clearRect(0,0,W,H);
+    activos.forEach(m=>{const n=lista.filter(p=>p.m===m&&!p.muere).length;for(let i=n;i<Math.min(CANT[m],n+2);i++)lista.push(Object.assign(nueva(m,false),{f:0}))});
+    lista.forEach(p=>{p.muere=!activos.includes(p.m);p.f=Math.max(0,Math.min(1,p.f+(p.muere?-dt/1.4:dt/1.6)));
+      const a=p.f;cx.save();
+      switch(p.m){
+        case'polvo':p.x+=p.vx*dt;p.y+=p.vy*dt;p.tw+=dt*2;if(p.y<-10)p.fuera=1;
+          cx.fillStyle=`rgba(247,218,153,${a*(.3+.35*Math.sin(p.tw))})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();break;
+        case'lluvia':p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.y>H)p.fuera=1;
+          cx.strokeStyle=`rgba(225,233,240,${a*.5})`;cx.lineWidth=1.4*d;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x+p.vx/p.vy*p.l,p.y+p.l);cx.stroke();break;
+        case'hojas':case'petalos':p.fa+=dt*1.6;p.x+=(p.vx+Math.sin(p.fa)*30*d)*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;if(p.y>H+30||p.x>W+30)p.fuera=1;
+          cx.translate(p.x,p.y);cx.rotate(p.rot);cx.scale(1,.55+.45*Math.cos(p.fa*1.3));cx.fillStyle=`rgba(${p.c},${a*.92})`;cx.beginPath();
+          if(p.m==='hojas'){cx.ellipse(0,0,p.s*1.5,p.s*.5,0,0,7);cx.fill();cx.strokeStyle=`rgba(40,50,30,${a*.5})`;cx.lineWidth=.7*d;cx.beginPath();cx.moveTo(-p.s*1.4,0);cx.lineTo(p.s*1.4,0);cx.stroke()}
+          else{cx.moveTo(0,-p.s);cx.bezierCurveTo(p.s*.9,-p.s*.6,p.s*.8,p.s*.7,0,p.s);cx.bezierCurveTo(-p.s*.8,p.s*.7,-p.s*.9,-p.s*.6,0,-p.s);cx.fill()}break;
+        case'destellos':p.v+=dt;if(p.v>p.dur)p.fuera=1;if(p.v>0){const k=Math.sin(Math.PI*p.v/p.dur)*a,r=p.r*(.6+k);
+          cx.fillStyle=`rgba(255,250,228,${k*.85})`;cx.beginPath();cx.moveTo(p.x,p.y-r*2.4);cx.quadraticCurveTo(p.x,p.y,p.x+r*2.4,p.y);cx.quadraticCurveTo(p.x,p.y,p.x,p.y+r*2.4);cx.quadraticCurveTo(p.x,p.y,p.x-r*2.4,p.y);cx.quadraticCurveTo(p.x,p.y,p.x,p.y-r*2.4);cx.fill()}break;
+        case'espuma':p.v+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.v>p.dur)p.fuera=1;
+          cx.fillStyle=`rgba(255,255,250,${a*.55*Math.sin(Math.PI*p.v/p.dur)})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();break;
+        case'estrellas':p.tw+=dt*p.vel;cx.fillStyle=`rgba(255,246,220,${a*(.45+.45*Math.sin(p.tw))})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();break;
+        case'luciernagas':p.fa+=dt*2;p.x+=(p.vx+Math.sin(p.fa)*12*d)*dt;p.y+=(p.vy+Math.cos(p.fa*.7)*10*d)*dt;if(p.x<-20||p.x>W+20||p.y<H*.3||p.y>H+20)p.fuera=1;
+          {const k=a*(.5+.5*Math.sin(p.fa*1.7)),g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*6);g.addColorStop(0,`rgba(255,232,150,${k})`);g.addColorStop(1,'rgba(255,232,150,0)');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*6,0,7);cx.fill()}break;
+        case'confeti':p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;if(p.y>H+20)p.fuera=1;
+          cx.translate(p.x,p.y);cx.rotate(p.rot);cx.scale(1,Math.cos(p.rot*1.7));cx.fillStyle=`rgba(${p.c},${a*.95})`;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);break;
+        case'rayos':p.t+=dt;{const ox=W*.66,oy=H*.42;cx.translate(ox,oy);cx.rotate(p.t*.03);for(let i=0;i<14;i++){cx.rotate(Math.PI*2/14);const g=cx.createLinearGradient(0,0,W*.7,0);g.addColorStop(0,`rgba(255,214,140,${a*.16})`);g.addColorStop(1,'rgba(255,214,140,0)');cx.fillStyle=g;cx.beginPath();cx.moveTo(0,0);cx.lineTo(W*.7,-W*.025);cx.lineTo(W*.7,W*.025);cx.fill()}}break;
+      }cx.restore();
+      if(p.fuera&&!p.muere){Object.assign(p,nueva(p.m,false),{fuera:0})}
+    });
+    lista=lista.filter(p=>!(p.muere&&(p.f<=0||p.fuera)));
+    requestAnimationFrame(cuadro)}
+  requestAnimationFrame(cuadro);return{modos};
+})();
+
+if(reducido)body.classList.add('reducido');
+mostrar(0);
 </script></body></html>
