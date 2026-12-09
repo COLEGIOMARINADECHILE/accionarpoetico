@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Insignia Colegio Marina de Chile, 70 años, Concepción 1956">
+  <defs>
+    <path id="arcoSup" d="M175,687 A375,375 0 1 1 825,687"/>
+    <path id="arcoInf" d="M48,500 A452,452 0 0 0 952,500"/>
+    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a6420"/><stop offset=".45" stop-color="#f4e2a0"/><stop offset="1" stop-color="#9a7128"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="#172d50">
+    <circle cx="500" cy="500" r="488" fill="#fff" stroke="none"/>
+    <circle cx="500" cy="500" r="478" stroke-width="18"/>
+    <circle cx="500" cy="500" r="345" stroke-width="16"/>
+  </g>
+  <g font-family="'Segoe UI','Open Sans',Arial,sans-serif" font-size="98" font-weight="500" fill="#172d50" letter-spacing="2">
+    <text><textPath href="#arcoSup" startOffset="50%" text-anchor="middle">COLEGIO MARINA DE CHILE</textPath></text>
+    <text><textPath href="#arcoInf" startOffset="50%" text-anchor="middle">CONCEPCIÓN 1956</textPath></text>
+  </g>
+  <!-- anillo y timón -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="602" cy="460" r="214" fill="#fff" stroke="#fff" stroke-width="30"/>
+    <circle cx="602" cy="460" r="200" fill="none" stroke="#172d50" stroke-width="15"/>
+    <circle cx="602" cy="460" r="160" fill="none" stroke="#172d50" stroke-width="15"/>
+    <g transform="translate(602 455)">
+      <g id="manilla">
+        <line x1="0" y1="-60" x2="0" y2="-128" stroke="#172d50" stroke-width="26"/>
+        <line x1="0" y1="-70" x2="0" y2="-121" stroke="#fff" stroke-width="9"/>
+      </g>
+      <use href="#manilla" transform="rotate(45)"/><use href="#manilla" transform="rotate(90)"/><use href="#manilla" transform="rotate(135)"/>
+      <use href="#manilla" transform="rotate(180)"/><use href="#manilla" transform="rotate(225)"/><use href="#manilla" transform="rotate(270)"/><use href="#manilla" transform="rotate(315)"/>
+      <circle r="80" fill="#fff" stroke="#172d50" stroke-width="12"/>
+      <circle r="66" fill="none" stroke="#172d50" stroke-width="8"/>
+      <g stroke="#172d50" stroke-width="7">
+        <line x1="0" y1="-62" x2="0" y2="62"/><line x1="-62" y1="0" x2="62" y2="0"/>
+        <line x1="-44" y1="-44" x2="44" y2="44"/><line x1="-44" y1="44" x2="44" y2="-44"/>
+      </g>
+      <circle r="25" fill="#fff" stroke="#172d50" stroke-width="9"/>
+    </g>
+    <line x1="602" y1="585" x2="602" y2="650" stroke="#172d50" stroke-width="12"/>
+  </g>
+  <!-- libro -->
+  <g stroke="#172d50" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" fill="#fff">
+    <path d="M352,684 L408,596 Q440,600 470,590 L734,590 Q764,600 796,596 L852,684 L630,680 Q602,698 574,680 Z"/>
+    <path d="M382,652 C455,648 530,612 598,654 C670,612 745,648 822,652" fill="none" stroke-width="11"/>
+    <path d="M396,668 C462,666 535,640 598,670 C665,640 740,666 808,668" fill="none" stroke-width="9"/>
+  </g>
+  <!-- 7 -->
+  <path d="M208,262 L467,262 L467,305 L298,683 L225,683 L392,306 L208,306 Z" fill="#fff" stroke="#fff" stroke-width="36" stroke-linejoin="miter"/>
+  <path d="M208,262 L467,262 L467,305 L298,683 L225,683 L392,306 L208,306 Z" fill="#fff" stroke="#172d50" stroke-width="14" stroke-linejoin="miter"/>
+  <path d="M222,276 L453,276 L453,302 L289,669 L246,669 L410,296 L222,296" fill="none" stroke="#172d50" stroke-width="5" opacity=".0"/>
+  <!-- estrella -->
+  <path d="M500,705 L513,738 L546,752 L513,766 L500,800 L487,766 L454,752 L487,738 Z" fill="url(#oro)"/>
+</svg>

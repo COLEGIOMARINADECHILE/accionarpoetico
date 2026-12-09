@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invitaciones para imprimir | Accionar poético</title>
+<link rel="stylesheet" href="impresion.css?ed=1"></head>
+<body>
+<div class="barra">
+  <div><h1>Invitaciones · 3 por hoja carta</h1>
+  <p>Imprime en <b>tamaño Carta</b>, escala <b>100 % (tamaño real)</b>, márgenes <b>Ninguno</b> y con <b>Gráficos de fondo</b> activado. Opalina de 180–220 g. Corta por las marcas de las esquinas: cada invitación mide 20 × 8,5 cm.</p></div>
+  <nav><a href="index.html">Escenario</a><a href="marcador.html">Marcadores</a><button onclick="print()">Imprimir</button></nav>
+</div>
+
+<main class="hoja" id="hoja">
+  <svg class="cortes" viewBox="0 0 215.9 279.4" aria-hidden="true" stroke="#777" stroke-width=".2">
+    <path d="M7.95 3v3.7M207.95 3v3.7M7.95 272.7v3.7M207.95 272.7v3.7"/>
+    <path d="M2.5 8.2h4M209.4 8.2h4M2.5 93.2h4M209.4 93.2h4M2.5 97.2h4M209.4 97.2h4M2.5 182.2h4M209.4 182.2h4M2.5 186.2h4M209.4 186.2h4M2.5 271.2h4M209.4 271.2h4"/>
+  </svg>
+  <template id="tarjeta">
+    <article class="inv">
+      <figure><img class="paisaje" src="paisaje.png" alt=""><div class="libro" role="img" aria-label="Portada del libro"></div></figure>
+      <div class="texto">
+        <div class="sello"><img src="insignia.png" onerror="this.onerror=null;this.src='insignia.svg'" alt=""><span>Colegio Marina de Chile<small>Concepción · 70 años</small></span></div>
+        <p class="presenta">Tenemos el agrado de invitarle al lanzamiento de</p>
+        <h2>Accionar <em>poético</em></h2>
+        <p class="genero">Antología de poesía escolar</p>
+        <p class="voces">Las voces de 5° A y 7° B llegan a la comunidad.</p>
+        <svg class="orn" viewBox="0 0 120 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 6h48M72 6h48"/><path d="M60 1l5 5-5 5-5-5z" fill="currentColor"/></svg>
+        <div class="fecha"><span>Jueves</span><strong>10<small>diciembre de 2026</small></strong><span>17:00 h</span></div>
+        <p class="lugar">Gimnasio del Colegio Marina de Chile</p>
+        <p class="pase">Invitación válida para <b>1 persona</b></p>
+      </div>
+    </article>
+  </template>
+</main>
+<script>const t=document.getElementById('tarjeta');for(let i=0;i<3;i++)document.getElementById('hoja').append(t.content.cloneNode(true));</script>
+</body></html>
